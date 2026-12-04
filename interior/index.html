@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선과면 — 주거·상업 공간 설계 시공</title>
+<meta name="description" content="네 사람이 설계부터 시공까지 맡는 인테리어 스튜디오. 평당 가격 기준을 공개합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --chalk:#F2F2EF; --ink:#111111; --muted:#5C5C58; --signal:#C2410C; --on-signal:#F2F2EF;
+  --sans:"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --mono:"IBM Plex Mono", "Pretendard Variable", Pretendard, monospace;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+  --pad:40px; --max:1440px;
+  --rule:1px solid var(--ink);
+}
+@media (max-width:760px){ :root{ --pad:16px; } }
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+body{background:var(--chalk);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .15s linear}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.frame{max-width:var(--max);margin:0 auto;border-left:var(--rule);border-right:var(--rule)}
+.mono{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s3);background:var(--ink);color:var(--chalk);font-weight:600;transition:background-color .15s linear}
+.btn:hover{background:#333}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:var(--chalk);border-bottom:var(--rule)}
+.bar{display:grid;grid-template-columns:3fr 9fr;max-width:var(--max);margin:0 auto;border-left:var(--rule);border-right:var(--rule)}
+.logo{display:flex;align-items:center;gap:var(--s1);padding:0 var(--pad);border-right:var(--rule);font-weight:700;font-size:18px;letter-spacing:-.02em;min-height:56px}
+.logo svg{flex:none}
+.bar nav{display:flex}
+.bar nav a{flex:1;display:flex;align-items:center;justify-content:center;border-right:var(--rule);font-size:15px;min-height:56px;transition:background-color .15s linear}
+.bar nav a:last-child{border-right:0}
+.bar nav a:hover{background:var(--ink);color:var(--chalk)}
+@media (max-width:900px){
+  .bar{grid-template-columns:1fr auto}
+  .bar nav{display:none}
+  .logo{border-right:0}
+  .bar .tel{display:flex;align-items:center;padding:0 var(--pad);border-left:var(--rule);font-size:14px}
+}
+@media (min-width:901px){ .bar .tel{display:none} }
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:var(--rule)}
+.hero .t{grid-column:1/8;padding:var(--s5) var(--pad);border-right:var(--rule);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s5)}
+.hero h1{font-size:clamp(48px,6.2vw,88px);font-weight:600;line-height:1.02;letter-spacing:-.05em}
+.hero .sub{display:grid;grid-template-columns:1fr 1fr;border-top:var(--rule)}
+.hero .sub p{padding:var(--s2) var(--s2) 0 0;color:var(--muted);max-width:34ch}
+.hero .sub dl{padding-top:var(--s2);display:grid;grid-template-columns:auto 1fr;gap:4px var(--s2)}
+.hero .sub dt{color:var(--muted)}
+.hero figure{grid-column:8/13;min-height:560px}
+.hero figure:hover img{filter:none}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero .t,.hero figure{grid-column:1/-1}
+  .hero .t{border-right:0;border-bottom:var(--rule);padding:var(--s4) var(--pad);gap:var(--s4)}
+  .hero figure{min-height:0;aspect-ratio:4/3;order:-1;border-bottom:var(--rule)}
+  .hero .sub{grid-template-columns:1fr}
+  .hero .sub p{padding-right:0}
+}
+
+section{scroll-margin-top:72px;border-bottom:var(--rule)}
+.sh{display:grid;grid-template-columns:3fr 9fr;border-bottom:var(--rule)}
+.sh h2{padding:var(--s4) var(--pad);border-right:var(--rule);font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1.15}
+.sh p{padding:var(--s4) var(--pad);color:var(--muted);align-self:end;max-width:68ch}
+@media (max-width:900px){
+  .sh{grid-template-columns:1fr}
+  .sh h2{border-right:0;font-size:30px;padding:var(--s4) var(--pad) var(--s1)}
+  .sh p{padding:0 var(--pad) var(--s3)}
+}
+
+.price{width:100%;border-collapse:collapse}
+.price th,.price td{border-bottom:var(--rule);padding:var(--s3) var(--pad);text-align:left;vertical-align:top}
+.price th+th,.price td+td{border-left:var(--rule)}
+.price thead th{font-weight:600;font-size:14px;padding-top:var(--s2);padding-bottom:var(--s2)}
+.price tbody th{font-size:20px;font-weight:600;letter-spacing:-.02em;width:25%}
+.price tbody th small{display:block;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:-.01em}
+.price .range{font-family:var(--mono);font-size:20px;font-weight:500;white-space:nowrap}
+.price .unit{display:block;font-size:13px;color:var(--muted);font-family:var(--sans)}
+.price ul{list-style:none;font-size:15px}
+.price li::before{content:"– ";color:var(--muted)}
+.excl{display:grid;grid-template-columns:3fr 9fr}
+.excl h3{padding:var(--s3) var(--pad);border-right:var(--rule);font-size:16px;font-weight:600}
+.excl p{padding:var(--s3) var(--pad);color:var(--muted)}
+@media (max-width:900px){
+  .price thead{display:none}
+  .price tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--rule)}
+  .price th,.price td{border:0;padding:var(--s2) var(--pad)}
+  .price th+th,.price td+td{border-left:0}
+  .price tbody th{grid-column:1/-1;width:auto;padding-top:var(--s3)}
+  .price td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  .price td:last-child{grid-column:1/-1;padding-bottom:var(--s3)}
+  .excl{grid-template-columns:1fr}
+  .excl h3{border-right:0;padding-bottom:0}
+}
+
+.filter{display:flex;border-bottom:var(--rule)}
+.filter button{min-height:48px;padding:0 var(--s3);border-right:var(--rule);font-size:15px;transition:background-color .15s linear}
+.filter button[aria-pressed="true"]{background:var(--ink);color:var(--chalk)}
+.works{display:grid;grid-template-columns:8fr 4fr}
+.wt{width:100%;border-collapse:collapse}
+.wt th{font-weight:400;color:var(--muted);font-size:13px;text-align:left;padding:var(--s1) var(--s2);border-bottom:var(--rule)}
+.wt th:first-child,.wt td:first-child{padding-left:var(--pad)}
+.wt td{padding:var(--s2);border-bottom:1px solid #C9C9C4;vertical-align:middle}
+.wt tr[data-img]{cursor:default;transition:background-color .15s linear}
+.wt tr[data-img]:hover,.wt tr[data-img]:focus-within,.wt tr.cur{background:var(--ink);color:var(--chalk)}
+.wt tr[data-img]:hover td,.wt tr.cur td{border-bottom-color:var(--ink)}
+.wt .nm{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.wt .nm a{display:block;padding:9px 0}
+.wt .th{display:none}
+.wt tr[hidden]{display:none}
+.preview{border-left:var(--rule);position:relative}
+.preview .in{position:sticky;top:57px}
+.preview figure{aspect-ratio:4/5}
+.preview figure img{filter:none}
+.preview p{padding:var(--s2);border-top:var(--rule);font-size:14px}
+@media (max-width:900px){
+  .works{grid-template-columns:1fr}
+  .preview{display:none}
+  .wt thead,.wt .hide-m{display:none}
+  .wt td.th{display:table-cell;width:96px;padding-right:0}
+  .wt .th img{width:80px;height:80px;filter:none}
+  .wt .nm{font-size:16px}
+}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.step{padding:var(--s4) var(--s3) var(--s4) var(--pad);border-right:var(--rule)}
+.step:last-child{border-right:0}
+.step .w{display:block;margin-bottom:var(--s4)}
+.step h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.step p{color:var(--muted);margin-top:var(--s1);font-size:15px}
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid #C9C9C4;display:grid;grid-template-columns:96px 1fr;padding:var(--s3) var(--pad)}
+  .step:last-child{border-bottom:0}
+  .step .w{margin:4px 0 0}
+}
+
+.faq details{border-bottom:var(--rule)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3fr 9fr;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{padding:var(--s3) var(--pad);border-right:var(--rule);font-family:var(--mono);font-size:13px;color:var(--muted)}
+.faq summary b{padding:var(--s3) var(--pad);font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:var(--s2)}
+.faq summary b::after{content:"+";font-family:var(--mono);font-weight:400}
+.faq details[open] summary b::after{content:"−"}
+.faq details p{margin-left:25%;padding:0 var(--pad) var(--s3);color:var(--muted);max-width:68ch}
+@media (max-width:900px){
+  .faq summary{grid-template-columns:1fr}
+  .faq summary .q{display:none}
+  .faq summary b{font-size:16px;padding:var(--s3) var(--pad)}
+  .faq details p{margin-left:0}
+}
+
+.contact{display:grid;grid-template-columns:3fr 9fr}
+.contact aside{padding:var(--s4) var(--pad);border-right:var(--rule);color:var(--muted);font-size:15px}
+.contact aside p+p{margin-top:var(--s2)}
+form{display:grid;grid-template-columns:1fr 1fr}
+.f{display:flex;flex-direction:column;border-bottom:var(--rule);border-right:var(--rule)}
+.f:nth-child(2n){border-right:0}
+.f.full{grid-column:1/-1;border-right:0}
+.f label{padding:var(--s2) var(--pad) 0;font-size:13px;font-weight:600}
+.f input,.f select,.f textarea{border:0;background:transparent;padding:var(--s1) var(--pad) var(--s2);font-size:16px;min-height:52px}
+.f textarea{resize:vertical;min-height:96px}
+.f input:focus-visible,.f select:focus-visible,.f textarea:focus-visible{outline:0;background:#E6E6E1}
+.agree{grid-column:1/-1;display:flex;gap:var(--s1);padding:var(--s2) var(--pad);border-bottom:var(--rule);font-size:14px;align-items:flex-start}
+.agree input{width:22px;height:22px;accent-color:var(--ink);flex:none;margin-top:1px}
+.agree b{font-weight:600}
+.agree a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+footer .frame a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:3px}
+.send{grid-column:1/-1;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--pad);flex-wrap:wrap}
+.send p{font-size:14px;font-weight:600}
+@media (max-width:900px){
+  .contact{grid-template-columns:1fr}
+  .contact aside{border-right:0;border-bottom:var(--rule)}
+  form{grid-template-columns:1fr}
+  .f{border-right:0}
+}
+
+footer .frame{display:grid;grid-template-columns:3fr 9fr;font-size:13px;color:var(--muted)}
+footer .frame > *{padding:var(--s3) var(--pad)}
+footer .frame > :first-child{border-right:var(--rule);color:var(--ink);font-weight:700;font-size:15px}
+@media (max-width:900px){ footer .frame{grid-template-columns:1fr} footer .frame > :first-child{border-right:0;border-bottom:var(--rule)} }
+
+.float{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;align-items:center;min-height:52px;padding:0 var(--s3);background:var(--signal);color:var(--on-signal);font-weight:700;border:1px solid var(--ink);transition:background-color .15s linear}
+.float:hover{background:#9A3412}
+.float[hidden]{display:none}
+@media (max-width:760px){ .float{left:16px;right:16px;bottom:16px;justify-content:center} body{padding-bottom:84px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="선과면 처음으로"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="21" fill="none" stroke="#111" /><line x1="0.5" y1="21.5" x2="21.5" y2="0.5" stroke="#111"/></svg>선과면</a>
+    <nav aria-label="주 메뉴"><a href="#price">가격 기준</a><a href="#works">작업</a><a href="#process">진행 순서</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a></nav>
+    <a class="tel" href="#contact">상담</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="frame hero">
+    <div class="t">
+      <h1>설계한 사람이<br>현장에도 갑니다</h1>
+      <div class="sub">
+        <p>네 사람이 도면부터 마감까지 맡는 작은 스튜디오입니다. 한 번에 두 현장만 진행합니다.</p>
+        <dl class="mono"><dt>지역</dt><dd>서울 · 경기 남부</dd><dt>규모</dt><dd>33–165㎡ (10–50평)</dd><dt>상담</dt><dd>평일 10:00–18:00</dd></dl>
+      </div>
+    </div>
+    <figure><img src="img/hero.jpg" alt="낮은 회색 소파와 큰 창이 있는 거실" fetchpriority="high"></figure>
+  </div>
+
+  <section id="price">
+    <div class="frame">
+      <div class="sh"><h2>가격 기준</h2><p>2026년 12월 기준, 부가세 별도. 같은 범위 안에서도 자재와 철거 상태에 따라 달라집니다. 정확한 금액은 현장 실측 뒤 항목별 견적서로 드립니다.</p></div>
+      <table class="price">
+        <thead><tr><th scope="col">공사 범위</th><th scope="col">가격 범위</th><th scope="col">기간</th><th scope="col">포함</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">전체 리모델링<small>아파트 · 주택</small></th><td data-l="가격 범위"><span class="range">220–320만</span><span class="unit">원 / 평</span></td><td data-l="기간" class="mono">6–10주</td><td><ul><li>철거, 설비, 전기</li><li>바닥, 벽, 천장 마감</li><li>주방, 욕실 2개, 붙박이장</li><li>조명 기구</li></ul></td></tr>
+          <tr><th scope="row">부분 공사<small>주방 또는 욕실 1곳</small></th><td data-l="가격 범위"><span class="range">900–2,200만</span><span class="unit">원 / 1곳</span></td><td data-l="기간" class="mono">2–4주</td><td><ul><li>철거와 폐기물 처리</li><li>방수(욕실), 타일</li><li>상판, 수전, 도기</li></ul></td></tr>
+          <tr><th scope="row">상업 공간<small>카페 · 바 · 사무실</small></th><td data-l="가격 범위"><span class="range">250–400만</span><span class="unit">원 / 평</span></td><td data-l="기간" class="mono">5–8주</td><td><ul><li>인허가 도면 협의</li><li>설비, 전기 증설</li><li>제작 가구, 간판 위치 설계</li></ul></td></tr>
+        </tbody>
+      </table>
+      <div class="excl"><h3>포함하지 않는 것</h3><p>가전, 이동 가구(소파·식탁·침대), 커튼, 이사와 짐 보관, 관리사무소 공사 보증금. 필요하면 업체를 소개해 드립니다.</p></div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="frame">
+      <div class="sh"><h2>작업</h2><p>동네 이름과 평수로 적었습니다. PC에서는 줄에 마우스를 올리면 오른쪽 사진이 바뀝니다.</p></div>
+      <div class="filter" role="group" aria-label="작업 종류 고르기">
+        <button type="button" data-k="all" aria-pressed="true">전체</button>
+        <button type="button" data-k="res" aria-pressed="false">주거</button>
+        <button type="button" data-k="com" aria-pressed="false">상업</button>
+      </div>
+      <div class="works">
+        <table class="wt">
+          <thead><tr><th scope="col">이름</th><th scope="col" class="hide-m">범위</th><th scope="col" class="hide-m">면적</th><th scope="col" class="hide-m">기간</th><th scope="col">연도</th></tr></thead>
+          <tbody id="wtb"></tbody>
+        </table>
+        <div class="preview" aria-hidden="true"><div class="in"><figure><img id="pvImg" src="img/pj2.jpg" alt=""></figure><p id="pvCap" class="mono"></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="frame">
+      <div class="sh"><h2>진행 순서</h2><p>상담부터 입주까지 보통 3–4개월 걸립니다. 공사 중에는 매주 금요일에 사진과 진행 상황을 보내 드립니다.</p></div>
+      <div class="steps">
+        <div class="step"><span class="w mono">1주</span><div><h3>상담 · 실측</h3><p>현장에 가서 치수를 재고 지금 상태를 사진으로 남깁니다. 실측비 없음.</p></div></div>
+        <div class="step"><span class="w mono">2–4주</span><div><h3>설계 · 견적</h3><p>평면도와 자재 목록, 항목별 견적서를 드립니다. 설계 수정은 2번까지.</p></div></div>
+        <div class="step"><span class="w mono">6–10주</span><div><h3>시공</h3><p>설계한 사람이 주 2회 이상 현장에 갑니다. 이웃 동의서는 저희가 받습니다.</p></div></div>
+        <div class="step"><span class="w mono">입주 후 1년</span><div><h3>A/S</h3><p>시공 하자는 1년 동안 무상으로 고칩니다. 설비 누수는 2년.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="frame">
+      <div class="sh"><h2>자주 묻는 질문</h2><p>상담 전에 많이 묻는 다섯 가지입니다.</p></div>
+      <div class="faq">
+        <details><summary><span class="q">견적</span><b>견적은 어떻게 나오나요?</b></summary><p>실측한 면적에 공정별 단가를 곱해 항목별로 적습니다. "일식" 같은 묶음 표기 없이 철거, 목공, 타일처럼 나눠서 드립니다.</p></details>
+        <details><summary><span class="q">기간</span><b>살면서 공사할 수 있나요?</b></summary><p>부분 공사는 가능합니다. 전체 리모델링은 소음과 먼지 때문에 비워 주셔야 합니다.</p></details>
+        <details><summary><span class="q">A/S</span><b>공사 끝나고 문제가 생기면요?</b></summary><p>입주 후 1년 안의 시공 하자는 무상으로 고칩니다. 설비 누수는 2년입니다. 연락 주시면 7일 안에 방문합니다.</p></details>
+        <details><summary><span class="q">계약</span><b>상담하면 꼭 계약해야 하나요?</b></summary><p>아니요. 상담과 실측은 무료이고, 견적서를 받은 뒤 결정하시면 됩니다. 설계 계약부터 비용이 생깁니다.</p></details>
+        <details><summary><span class="q">지역</span><b>어디까지 가나요?</b></summary><p>서울 전 지역과 경기 남부(성남, 용인, 수원, 하남)입니다. 그 밖은 규모에 따라 상담 후 정합니다.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="frame contact">
+      <aside>
+        <p>적어 주신 내용을 보고 2영업일 안에 전화드립니다.</p>
+        <p class="mono">02-000-0000<br>평일 10:00–18:00</p>
+      </aside>
+      <form id="cform" novalidate>
+        <div class="f"><label for="kind">공간 종류</label><select id="kind" name="kind"><option>아파트</option><option>주택</option><option>오피스텔</option><option>상업 공간</option></select></div>
+        <div class="f"><label for="area">면적 (평)</label><input id="area" name="area" inputmode="numeric" placeholder="예: 34"></div>
+        <div class="f"><label for="budget">예산</label><select id="budget" name="budget"><option>정하지 않음</option><option>3천만 원 이하</option><option>3천–6천만 원</option><option>6천만–1억 원</option><option>1억 원 이상</option></select></div>
+        <div class="f"><label for="when">희망 시기</label><select id="when" name="when"><option>3개월 안</option><option>3–6개월</option><option>6개월 이후</option><option>아직 모름</option></select></div>
+        <div class="f"><label for="cname">이름</label><input id="cname" name="cname" autocomplete="name"></div>
+        <div class="f"><label for="ctel">연락처</label><input id="ctel" name="ctel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
+        <div class="f full"><label for="memo">하고 싶은 공사 (선택)</label><textarea id="memo" name="memo" placeholder="예: 주방과 욕실 1곳, 거실 바닥"></textarea></div>
+        <label class="agree"><input type="checkbox" id="cagree"><span><b>[필수] 개인정보 수집·이용 동의</b><br>받는 정보: 이름, 연락처, 공간 정보 · 쓰는 곳: 상담 연락 · 보관: 계약하지 않으면 상담 후 6개월 뒤 지움<br>동의하지 않으면 온라인 신청은 할 수 없고, 전화 상담은 됩니다. <a href="privacy.html">처리방침 전문</a></span></label>
+        <div class="send"><button class="btn" type="submit">상담 신청하기</button><p id="cmsg" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <p>선과면 LINE &amp; PLANE</p>
+    <p>포트폴리오용 가상 스튜디오입니다. 작업 목록, 가격, 연락처는 모두 예시입니다. 사진: Unsplash 무료 사진 (작가 목록은 사진-출처.md)<br><a href="privacy.html"><b>개인정보처리방침</b></a></p>
+  </div>
+</footer>
+
+<a class="float" href="#contact">상담 신청</a>
+
+<script>
+const works=[
+  {k:'res',img:'img/pj2.jpg',name:'반포동 아파트 34평',scope:'전체',area:'112㎡',term:'9주',y:'2026'},
+  {k:'res',img:'img/pj1.jpg',name:'망원동 단독주택 2층',scope:'전체',area:'84㎡',term:'7주',y:'2026'},
+  {k:'com',img:'img/pj3.jpg',name:'연남동 와인 바',scope:'상업',area:'46㎡',term:'6주',y:'2025'},
+  {k:'com',img:'img/pj4.jpg',name:'을지로 창가 카페',scope:'상업',area:'62㎡',term:'6주',y:'2025'},
+  {k:'res',img:'img/pj5.jpg',name:'판교동 아파트 주방',scope:'부분',area:'18㎡',term:'3주',y:'2025'},
+  {k:'res',img:'img/pj6.jpg',name:'서귀포 스테이 주방·거실',scope:'부분',area:'58㎡',term:'8주',y:'2024'},
+  {k:'res',img:'img/pj7.jpg',name:'합정동 오피스텔 10평',scope:'전체',area:'33㎡',term:'3주',y:'2024'},
+];
+const wtb=document.getElementById('wtb'),pvImg=document.getElementById('pvImg'),pvCap=document.getElementById('pvCap');
+wtb.innerHTML=works.map((w,i)=>`<tr data-k="${w.k}" data-img="${w.img}" data-i="${i}">
+  <td class="th"><img src="${w.img}" alt="" loading="lazy"></td>
+  <td><span class="nm"><a href="#works">${w.name}</a></span><span class="mono" style="display:block">${w.scope} · ${w.area} · ${w.term}</span></td>
+  <td class="hide-m">${w.scope}</td><td class="hide-m mono">${w.area}</td><td class="hide-m mono">${w.term}</td><td class="mono">${w.y}</td></tr>`).join('');
+// 넓은 화면에서는 이름 아래 반복 정보가 겹치므로 숨긴다
+if(matchMedia('(min-width:901px)').matches) wtb.querySelectorAll('.nm + .mono').forEach(s=>s.style.display='none');
+function preview(tr){
+  if(!matchMedia("(min-width:901px)").matches) return;
+  wtb.querySelectorAll('tr').forEach(r=>r.classList.toggle('cur',r===tr));
+  const w=works[tr.dataset.i];pvImg.src=w.img;pvCap.textContent=`${w.name} · ${w.area} · ${w.y}`;
+}
+wtb.addEventListener('mouseover',e=>{const tr=e.target.closest('tr');if(tr)preview(tr);});
+wtb.addEventListener('focusin',e=>{const tr=e.target.closest('tr');if(tr)preview(tr);});
+wtb.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
+preview(wtb.querySelector('tr'));
+
+document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  wtb.querySelectorAll('tr').forEach(tr=>tr.hidden=!(b.dataset.k==='all'||tr.dataset.k===b.dataset.k));
+  const first=wtb.querySelector('tr:not([hidden])');if(first)preview(first);
+}));
+
+// 상담 폼이 화면에 보이면 떠 있는 버튼이 폼을 가리므로 숨긴다
+const floatBtn=document.querySelector(".float");
+new IntersectionObserver(([en])=>{floatBtn.hidden=en.isIntersecting;}).observe(document.getElementById("contact"));
+document.getElementById('cform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,msg=document.getElementById('cmsg');
+  const name=f.elements['cname'].value.trim(),tel=f.elements['ctel'].value.replace(/\D/g,'');
+  if(!name){msg.textContent='이름을 적어 주세요.';f.elements['cname'].focus();return;}
+  if(tel.length<10){msg.textContent='연락처를 숫자 10–11자리로 적어 주세요.';f.elements['ctel'].focus();return;}
+  if(!document.getElementById('cagree').checked){msg.textContent='개인정보 안내에 동의해 주세요.';return;}
+  msg.textContent=`${name}님, 상담 신청을 받았습니다. 샘플 사이트라 실제로 전송되지는 않습니다.`;
+});
+</script>
+</body>
+</html>

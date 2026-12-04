@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고요피부과의원 — 피부과 전문의 진료, 화·목 야간진료</title>
+<meta name="description" content="피부과 전문의 2명이 진료하는 송파구 피부과. 여드름·아토피 건강보험 진료와 레이저 시술. 화·목 밤 9시, 토요일 오후 3시까지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#FFFFFF; --paper-alt:#F6F2F3; --ink:#231A1F; --muted:#665A60; --line:#E4DCDF;
+  --primary:#4B2A3A; --on-primary:#FFFFFF; --event:#A33A4C;
+  --sans:"SUIT Variable", SUIT, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --latin:"Cormorant Garamond", Georgia, serif;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+  --pad:40px; --max:1200px; --pill:999px; --card:20px;
+}
+@media (max-width:760px){ :root{ --pad:20px; } }
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{scroll-margin-top:80px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.price-num{font-family:var(--latin);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s3);border-radius:var(--pill);background:var(--primary);color:var(--on-primary);font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--primary);cursor:pointer;font-family:inherit;transition:background-color .15s,color .15s}
+.btn:hover{background:#3A1F2D}
+.btn.line{background:transparent;color:var(--primary)}
+.btn.line:hover{background:var(--paper-alt)}
+
+/* 오늘 요일에 맞춘 진료시간 띠: 병원 사이트에서 손님이 가장 먼저 찾는 정보라 맨 위에 둔다. */
+.hours-bar{background:var(--paper-alt);font-size:14px;border-bottom:1px solid var(--line)}
+.hours-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);min-height:44px;flex-wrap:wrap}
+.hours-bar b{font-weight:700}
+.hours-bar .night{color:var(--event);font-weight:700}
+.hours-bar a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:72px}
+.logo{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;min-height:44px;align-items:center}
+.logo b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.logo span{font-family:var(--latin);font-size:18px;font-weight:600;letter-spacing:.18em;color:var(--primary)}
+header nav{display:flex;gap:var(--s1)}
+header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:15px;font-weight:500;border-radius:var(--pill);transition:background-color .15s}
+header nav a:hover{background:var(--paper-alt)}
+.top .btn{min-height:44px;font-size:15px}
+.menu-btn{display:none;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:var(--pill);background:none;font:inherit;font-size:15px;cursor:pointer}
+@media (max-width:980px){
+  header nav{display:none}
+  header nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:var(--s1) var(--pad) var(--s2)}
+  .menu-btn{display:inline-flex;align-items:center}
+  .top .btn.hcta{display:none}
+}
+
+.hero{padding:var(--s5) 0 var(--s6)}
+.hero .wrap{display:grid;grid-template-columns:5fr 7fr;gap:var(--s5);align-items:center}
+.hero h1{font-size:clamp(34px,4.2vw,52px);font-weight:700;line-height:1.3;letter-spacing:-.03em;text-wrap:balance}
+.hero .lead{color:var(--muted);font-size:18px;margin-top:var(--s3)}
+.hero .btns{display:flex;gap:var(--s1);margin-top:var(--s4);flex-wrap:wrap}
+.hero dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:var(--s4);margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line)}
+.hero dt{font-size:13px;color:var(--muted)}
+.hero dd{font-size:18px;font-weight:700;margin-top:2px}
+.hero figure{border-radius:var(--card);overflow:hidden;aspect-ratio:4/3}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){ .hero{padding:var(--s4) 0 var(--s5)} .hero .wrap{grid-template-columns:1fr;gap:var(--s4)} .hero figure{order:-1;aspect-ratio:3/2} .hero dl{grid-template-columns:repeat(3,1fr);gap:var(--s2)} .hero dd{font-size:16px} }
+
+.sec{padding:var(--s6) 0;border-top:1px solid var(--line)}
+.sec.alt{background:var(--paper-alt);border-top:0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3);margin-bottom:var(--s4);flex-wrap:wrap}
+.sh h2{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
+.sh p{color:var(--muted);max-width:520px}
+@media (max-width:760px){ .sec{padding:var(--s5) 0} .sh h2{font-size:26px} }
+
+/* 건강보험 진료와 비급여 미용 시술은 비용 구조가 달라서, 섞지 않고 탭으로 나눈다. */
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:var(--pill);margin-bottom:var(--s4)}
+.tabs button{min-height:44px;padding:0 var(--s3);border:0;border-radius:var(--pill);background:none;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;transition:background-color .15s,color .15s}
+.tabs button[aria-selected="true"]{background:var(--primary);color:var(--on-primary)}
+.depts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.depts li{list-style:none;border:1px solid var(--line);border-radius:var(--card);padding:var(--s3)}
+.depts h3{font-size:18px;font-weight:700}
+.depts p{color:var(--muted);font-size:15px;margin-top:4px}
+.depts .ins{display:inline-block;margin-top:var(--s2);font-size:13px;font-weight:700;color:var(--primary)}
+@media (max-width:900px){ .depts{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .depts{grid-template-columns:1fr} .tabs{display:flex} .tabs button{flex:1;padding:0 var(--s1)} }
+
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.prog article{display:flex;flex-direction:column}
+.prog figure{border-radius:var(--card);overflow:hidden;aspect-ratio:4/3;background:var(--line)}
+.prog figure img{width:100%;height:100%;object-fit:cover}
+.prog h3{font-size:22px;font-weight:700;margin-top:var(--s3);letter-spacing:-.02em}
+.prog .what{color:var(--muted);font-size:15px;margin-top:6px}
+.prog dl{display:grid;grid-template-columns:72px 1fr;gap:6px var(--s2);margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line);font-size:14px}
+.prog dt{color:var(--muted)}
+.prog .side{margin-top:var(--s2);font-size:13px;color:var(--muted)}
+@media (max-width:900px){ .prog{grid-template-columns:1fr;gap:var(--s5)} .prog figure{aspect-ratio:3/2} }
+
+.price-wrap{background:var(--paper);border-radius:var(--card);padding:var(--s2) var(--s4)}
+.price{width:100%;border-collapse:collapse}
+.price caption{text-align:left;font-size:14px;color:var(--muted);padding:var(--s2) 0}
+.price th,.price td{text-align:left;padding:var(--s2) 0;border-bottom:1px solid var(--line);vertical-align:top}
+.price thead th{font-size:13px;color:var(--muted);font-weight:500}
+.price tbody th{font-weight:600;padding-right:var(--s3)}
+.price td.won{text-align:right;white-space:nowrap;font-size:22px}
+.price td.note{color:var(--muted);font-size:14px;padding-left:var(--s3)}
+.price tr:last-child th,.price tr:last-child td{border-bottom:0}
+.price-foot{margin-top:var(--s3);font-size:14px;color:var(--muted)}
+.price-foot p+p{margin-top:4px}
+.price-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:3px}
+@media (max-width:760px){
+  .price-wrap{padding:var(--s1) var(--s2)}
+  .price thead{display:none}
+  .price tr{display:grid;grid-template-columns:1fr auto;gap:2px var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+  .price tr:last-child{border-bottom:0}
+  .price th,.price td{border:0;padding:0}
+  .price td.note{grid-column:1/-1;grid-row:2;padding-left:0}
+  .price td.won{grid-column:2;grid-row:1}
+  .price td.won{font-size:20px}
+}
+
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.doc{border:1px solid var(--line);border-radius:var(--card);padding:var(--s4)}
+.doc .role{font-size:14px;color:var(--primary);font-weight:700}
+.doc h3{font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+.doc ul{list-style:none;margin-top:var(--s3);display:grid;gap:6px;font-size:15px}
+.doc ul li{padding-left:14px;position:relative}
+.doc ul li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:1px;background:var(--muted)}
+.doc .days{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--line);font-size:14px}
+.doc .days b{margin-right:var(--s1)}
+@media (max-width:760px){ .docs{grid-template-columns:1fr} .doc{padding:var(--s3)} }
+
+.flow{display:grid;grid-template-columns:5fr 7fr;gap:var(--s5);align-items:start}
+.flow figure{border-radius:var(--card);overflow:hidden;aspect-ratio:1}
+.flow figure img{width:100%;height:100%;object-fit:cover}
+.flow ol{list-style:none;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:48px 1fr;gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.flow li:first-child{padding-top:0}
+.flow li::before{content:counter(f);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--primary);color:var(--primary);font-family:var(--latin);font-size:20px;font-weight:600}
+.flow h3{font-size:18px;font-weight:700}
+.flow p{color:var(--muted);font-size:15px;margin-top:2px}
+.after{margin-top:var(--s5);display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);align-items:center;background:var(--paper-alt);border-radius:var(--card);overflow:hidden}
+.after img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.after div{padding:var(--s4)}
+.after h3{font-size:20px;font-weight:700}
+.after ul{margin-top:var(--s2);padding-left:18px;color:var(--ink);font-size:15px;display:grid;gap:4px}
+@media (max-width:900px){ .flow,.after{grid-template-columns:1fr} .flow figure{aspect-ratio:3/2} .after div{padding:var(--s3)} }
+
+.consult{display:grid;grid-template-columns:4fr 8fr;gap:var(--s5)}
+.consult h2{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
+@media (max-width:760px){ .consult h2{font-size:26px} }
+.consult aside p{color:var(--muted);margin-top:var(--s2)}
+.consult aside .tel{font-size:28px;color:var(--ink);margin-top:var(--s3);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+form.cf{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s2);background:var(--paper);border-radius:var(--card);padding:var(--s4)}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:14px;font-weight:600}
+.f .opt{color:var(--muted);font-weight:400}
+.f input,.f select{min-height:52px;padding:0 var(--s2);border:1px solid #B9AEB3;border-radius:12px;background:var(--paper);font:inherit;font-size:16px;color:var(--ink)}
+.f input::placeholder{color:#8A7F84}
+.agree{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.65}
+.agree input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--primary)}
+.agree b{font-weight:700}
+.agree a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.agree[hidden]{display:none}
+.cf .send{grid-column:1/-1;display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.cf .msg{font-size:14px;font-weight:600;color:var(--primary)}
+@media (max-width:900px){ .consult{grid-template-columns:1fr;gap:var(--s4)} }
+@media (max-width:560px){ form.cf{grid-template-columns:1fr;padding:var(--s3) var(--s2)} }
+
+.visit{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5)}
+.visit figure{border-radius:var(--card);overflow:hidden;aspect-ratio:3/2}
+.visit figure img{width:100%;height:100%;object-fit:cover}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours th,.hours td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.hours th{font-weight:600;width:96px}
+.hours tr.today th,.hours tr.today td{color:var(--primary);font-weight:700}
+.hours .night{color:var(--event);font-weight:700;margin-left:6px;font-size:13px}
+.visit dl{display:grid;grid-template-columns:72px 1fr;gap:8px var(--s2);margin-top:var(--s4);font-size:15px}
+.visit dt{color:var(--muted)}
+.visit dl.addr{margin-top:0}
+@media (max-width:900px){ .visit{grid-template-columns:1fr;gap:var(--s4)} }
+
+footer{background:var(--ink);color:#D9D0D4;font-size:13px;padding:var(--s5) 0 var(--s4)}
+footer .wrap{display:grid;gap:var(--s2)}
+footer .logo b{color:#FFFFFF}
+footer .logo span{color:#D9D0D4}
+footer .links{display:flex;gap:var(--s3);flex-wrap:wrap}
+footer .links a{display:inline-flex;align-items:center;min-height:44px;color:#FFFFFF;text-underline-offset:3px}
+footer .law{border-top:1px solid #4A3E44;padding-top:var(--s2);line-height:1.8}
+@media (max-width:900px){ footer{padding-bottom:calc(var(--s4) + 72px)} }
+
+/* 병원 사이트 공통 틀: PC는 오른쪽 세로 바로가기, 폰은 엄지가 닿는 아래 띠. */
+.quick{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--card);background:var(--paper);overflow:hidden}
+.quick a,.quick button{display:flex;align-items:center;justify-content:center;width:76px;min-height:64px;padding:8px 6px;font:inherit;font-size:13px;font-weight:600;line-height:1.35;text-align:center;text-decoration:none;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;transition:background-color .15s}
+.quick > :last-child{border-bottom:0}
+.quick a:hover,.quick button:hover{background:var(--paper-alt)}
+.quick .q1{background:var(--primary);color:var(--on-primary)}
+.quick .q1:hover{background:#3A1F2D}
+@media (max-width:1359px){ .quick{display:none} }
+.mbar{display:none}
+@media (max-width:900px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--paper);border-top:1px solid var(--line);padding:8px var(--pad) calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .mbar a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--pill);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px}
+  .mbar a.go{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+}
+
+/* 이벤트 팝업: 의료광고 기준에 맞춰 기간·대상·정가·VAT·부작용을 한 화면에 같이 보여 준다. */
+.dim{position:fixed;inset:0;background:rgba(35,26,31,.55);z-index:30}
+.event{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border-radius:var(--card)}
+.event[hidden],.dim[hidden]{display:none}
+.event .in{padding:var(--s4) var(--s4) var(--s3)}
+.event .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--event);border:1px solid var(--event);border-radius:var(--pill);padding:2px 10px}
+.event h2{font-size:24px;font-weight:700;margin-top:var(--s2);letter-spacing:-.02em;line-height:1.4}
+.event .was{color:var(--muted);text-decoration:line-through;font-size:18px}
+.event .now{font-size:40px;color:var(--event);line-height:1.1}
+.event .now small{font-family:var(--sans);font-size:15px;color:var(--ink);font-weight:600;margin-left:6px}
+.event dl{display:grid;grid-template-columns:56px 1fr;gap:4px var(--s2);margin-top:var(--s3);font-size:14px}
+.event dt{color:var(--muted)}
+.event .side{font-size:13px;color:var(--muted);margin-top:var(--s2)}
+.event .btn{width:100%;margin-top:var(--s3)}
+.event .row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.event .row button{min-height:52px;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}
+.event .row button+button{border-left:1px solid var(--line)}
+</style>
+</head>
+<body id="top">
+
+<div class="hours-bar"><div class="wrap"><p id="todayHours">진료시간을 확인하고 있습니다</p><a href="#visit">요일별 진료시간</a></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="고요피부과의원 처음으로"><b>고요피부과의원</b><span>GOYO</span></a>
+    <nav id="gnb" aria-label="주 메뉴">
+      <a href="#dept">진료 과목</a><a href="#prog">대표 시술</a><a href="#price">비급여 가격</a><a href="#doctors">의료진</a><a href="#visit">오시는 길</a>
+    </nav>
+    <a class="btn hcta" href="#consult">빠른 상담</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb" id="menuBtn">메뉴</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div>
+        <h1 id="heroTitle">피부과 전문의가 진료하고, 시술도 직접 합니다</h1>
+        <p class="lead">여드름·아토피 같은 건강보험 진료부터 레이저 시술까지 한곳에서 봅니다. 화요일과 목요일은 밤 9시까지 진료합니다.</p>
+        <div class="btns"><a class="btn" href="#consult">빠른 상담 신청</a><a class="btn line" href="#price">비급여 가격 보기</a></div>
+        <dl>
+          <div><dt>진료 의사</dt><dd>피부과 전문의 2명</dd></div>
+          <div><dt>야간진료</dt><dd>화·목 21:00까지</dd></div>
+          <div><dt>토요일</dt><dd>15:00까지</dd></div>
+        </dl>
+      </div>
+      <figure><img src="img/hero.jpg" alt="흰 벽 앞에 나무 벤치와 화분이 놓인 대기 공간" width="2000" height="1125"></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="dept" aria-labelledby="deptTitle">
+    <div class="wrap">
+      <div class="sh"><h2 id="deptTitle">진료 과목</h2><p>피부 질환은 건강보험으로 진료합니다. 미용 시술은 비급여라 가격을 아래 표에 모두 공개합니다.</p></div>
+      <div class="tabs" role="tablist" aria-label="진료 구분">
+        <button type="button" role="tab" id="t-ins" aria-selected="true" aria-controls="p-ins">건강보험 진료</button>
+        <button type="button" role="tab" id="t-cos" aria-selected="false" aria-controls="p-cos" tabindex="-1">피부 미용 (비급여)</button>
+      </div>
+      <ul class="depts" id="p-ins" role="tabpanel" aria-labelledby="t-ins">
+        <li><h3>여드름</h3><p>먹는 약, 바르는 약 처방과 염증 여드름 치료</p><span class="ins">건강보험 적용</span></li>
+        <li><h3>아토피 피부염</h3><p>가려움과 진물 조절, 보습제 사용법 안내</p><span class="ins">건강보험 적용</span></li>
+        <li><h3>습진·두드러기</h3><p>원인 확인과 약 처방, 재발을 줄이는 생활 안내</p><span class="ins">건강보험 적용</span></li>
+        <li><h3>사마귀·티눈</h3><p>냉동 치료. 범위가 넓으면 여러 번 나눠 치료합니다</p><span class="ins">건강보험 적용</span></li>
+        <li><h3>무좀·손발톱 질환</h3><p>검사로 곰팡이를 확인한 뒤 약을 정합니다</p><span class="ins">건강보험 적용</span></li>
+        <li><h3>탈모 진료</h3><p>원형 탈모 등 질환성 탈모 진료와 처방</p><span class="ins">건강보험 적용 (질환성)</span></li>
+      </ul>
+      <ul class="depts" id="p-cos" role="tabpanel" aria-labelledby="t-cos" hidden>
+        <li><h3>여드름 흉터</h3><p>패인 흉터에 프락셀 레이저, 붉은 자국에 필링</p><span class="ins">비급여 · 가격표 참고</span></li>
+        <li><h3>기미·잡티</h3><p>레이저 토닝과 색소 레이저. 기미는 여러 번 나눠 치료합니다</p><span class="ins">비급여 · 가격표 참고</span></li>
+        <li><h3>레이저 제모</h3><p>겨드랑이, 인중, 다리. 털이 자라는 주기에 맞춰 4–6주 간격</p><span class="ins">비급여 · 가격표 참고</span></li>
+        <li><h3>점·쥐젖 제거</h3><p>크기와 개수에 따라 가격이 다릅니다</p><span class="ins">비급여 · 가격표 참고</span></li>
+        <li><h3>보습·진정 관리</h3><p>시술 뒤 붉어짐이 오래가는 분께 권합니다</p><span class="ins">비급여 · 가격표 참고</span></li>
+        <li><h3>수면 마취</h3><p>하지 않습니다. 모든 시술은 바르는 마취로 진행합니다</p><span class="ins">안내</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec alt" id="prog" aria-labelledby="progTitle">
+    <div class="wrap">
+      <div class="sh"><h2 id="progTitle">많이 묻는 시술 세 가지</h2><p>시술 전에 걸리는 시간, 아픈 정도, 회복 기간, 흔한 부작용을 먼저 알려 드립니다. 개인마다 결과가 다를 수 있습니다.</p></div>
+      <div class="prog">
+        <article>
+          <figure><img src="img/peel.jpg" alt="장갑 낀 손이 누운 사람의 얼굴에 시술 기구를 대고 있다" loading="lazy" width="1400" height="933"></figure>
+          <h3>여드름 흉터 · 붉은 자국</h3>
+          <p class="what">패인 흉터는 프락셀 레이저, 붉은 자국은 필링으로 봅니다.</p>
+          <dl><dt>시간</dt><dd>마취 30분 + 시술 20분</dd><dt>통증</dt><dd>따끔한 정도, 바르는 마취 사용</dd><dt>회복</dt><dd>붉어짐 3–5일, 작은 딱지 1주</dd><dt>간격</dt><dd>4주마다, 보통 3–5회</dd></dl>
+          <p class="side">흔한 부작용: 붉어짐, 일시적 딱지. 드물게 색소 침착.</p>
+        </article>
+        <article>
+          <figure><img src="img/spots.jpg" alt="갈색 반점이 있는 피부를 가까이서 찍은 사진" loading="lazy" width="1400" height="933"></figure>
+          <h3>기미 · 잡티</h3>
+          <p class="what">기미는 레이저 토닝을 여러 번, 잡티는 색소 레이저로 봅니다.</p>
+          <dl><dt>시간</dt><dd>시술 15분</dd><dt>통증</dt><dd>고무줄로 튕기는 정도</dd><dt>회복</dt><dd>토닝은 바로 화장 가능</dd><dt>간격</dt><dd>1–2주마다, 기미는 5–10회</dd></dl>
+          <p class="side">흔한 부작용: 일시적 붉어짐. 드물게 색이 옅어지거나 짙어짐.</p>
+        </article>
+        <article>
+          <figure><img src="img/care.jpg" alt="눈을 감고 시술대에 누워 쉬고 있는 사람" loading="lazy" width="1400" height="933"></figure>
+          <h3>레이저 제모</h3>
+          <p class="what">털이 자라는 주기에 맞춰 여러 번 나눠서 합니다.</p>
+          <dl><dt>시간</dt><dd>부위에 따라 5–20분</dd><dt>통증</dt><dd>따뜻하고 따끔한 정도</dd><dt>회복</dt><dd>붉어짐 1–2일</dd><dt>간격</dt><dd>4–6주마다, 보통 5회 이상</dd></dl>
+          <p class="side">흔한 부작용: 모낭염, 붉어짐. 드물게 화상.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="price" aria-labelledby="priceTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2 id="priceTitle">비급여 진료비용</h2><p>의료법 제45조에 따라 공개합니다. 진찰 후 피부 상태에 따라 횟수를 정하며, 표에 없는 항목은 진료실에서 먼저 안내합니다.</p></div>
+      <div class="price-wrap">
+        <table class="price">
+          <caption>2026년 12월 기준 · 1회 가격 · 부가세 포함</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col" style="text-align:right">가격</th></tr></thead>
+          <tbody id="priceBody"></tbody>
+        </table>
+      </div>
+      <div class="price-foot">
+        <p>미용 목적 시술은 부가가치세 과세 대상이라 위 가격에 부가세 10%가 들어 있습니다.</p>
+        <p>건강보험 진료의 본인부담금은 진료 내용에 따라 달라 표에 넣지 않았습니다.</p>
+        <p><a href="https://www.hira.or.kr" rel="noopener">다른 병원의 비급여 가격은 건강보험심사평가원 누리집에서 비교할 수 있습니다</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="doctors" aria-labelledby="docTitle">
+    <div class="wrap">
+      <div class="sh"><h2 id="docTitle">의료진</h2><p>두 원장 모두 피부과 전문의입니다. 진료한 원장이 시술까지 맡습니다.</p></div>
+      <div class="docs">
+        <article class="doc">
+          <p class="role">대표원장 · 피부과 전문의</p>
+          <h3>한소윤</h3>
+          <ul><li>여드름·여드름 흉터</li><li>기미 등 색소 질환</li><li>아토피 피부염</li></ul>
+          <p class="days"><b>진료</b>월 · 화 · 목 · 금 · 토</p>
+        </article>
+        <article class="doc">
+          <p class="role">원장 · 피부과 전문의</p>
+          <h3>정민재</h3>
+          <ul><li>사마귀·무좀 등 감염성 피부 질환</li><li>탈모 진료</li><li>레이저 제모</li></ul>
+          <p class="days"><b>진료</b>월 · 화 · 수 · 목 (화·목 야간)</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="flow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <div class="sh"><h2 id="flowTitle">처음 오시면 이렇게 진행합니다</h2><p>시술은 진료 당일 바로 하지 않아도 됩니다. 설명을 듣고 다음에 오셔도 됩니다.</p></div>
+      <div class="flow">
+        <figure><img src="img/room.jpg" alt="나무 가구가 놓인 밝은 대기 공간" loading="lazy" width="1600" height="1067"></figure>
+        <ol>
+          <li><div><h3>접수</h3><p>신분증을 보여 주세요. 처음 오시면 문진표를 씁니다 (5분).</p></div></li>
+          <li><div><h3>원장 진료</h3><p>피부 상태를 보고 건강보험 진료로 할지, 시술이 필요한지 설명합니다.</p></div></li>
+          <li><div><h3>가격 확인</h3><p>시술을 고르면 횟수와 총 비용을 종이에 적어 드립니다.</p></div></li>
+          <li><div><h3>시술</h3><p>진료한 원장이 직접 합니다. 바르는 마취가 필요하면 30분 기다립니다.</p></div></li>
+          <li><div><h3>사후 안내</h3><p>주의할 점을 종이로 드리고, 다음 날 문자로 상태를 여쭙니다.</p></div></li>
+        </ol>
+      </div>
+      <div class="after">
+        <img src="img/home.jpg" alt="베이지색 바탕에 흰 크림을 펴 바른 모습" loading="lazy" width="1400" height="1490">
+        <div>
+          <h3>시술 뒤 집에서 지킬 것</h3>
+          <ul><li>자외선 차단제를 2–3시간마다 다시 바르기</li><li>3일 동안 사우나, 찜질방, 격한 운동 피하기</li><li>딱지는 떼지 말고 저절로 떨어질 때까지 두기</li><li>붉어짐이 1주 넘게 가면 바로 연락하기</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="consult" aria-labelledby="consultTitle">
+    <div class="wrap consult">
+      <aside>
+        <h2 id="consultTitle">빠른 상담</h2>
+        <p>남겨 주시면 진료 시간 안에 간호사가 전화드립니다. 진료 예약도 이 전화로 잡습니다.</p>
+        <a class="tel price-num" href="tel:020000000">02-000-0000</a>
+      </aside>
+      <form class="cf" id="cform" novalidate>
+        <div class="f"><label for="cname">이름</label><input id="cname" name="cname" autocomplete="name" required></div>
+        <div class="f"><label for="ctel">연락처</label><input id="ctel" name="ctel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></div>
+        <div class="f"><label for="concern">피부 고민 <span class="opt">(선택)</span></label><select id="concern" name="concern"><option value="">고르지 않음</option><option>여드름·여드름 흉터</option><option>기미·잡티</option><option>레이저 제모</option><option>아토피·습진</option><option>기타</option></select></div>
+        <div class="f"><label for="when">연락받을 시간</label><select id="when" name="when"><option>언제든</option><option>오전 (10–13시)</option><option>오후 (14–18시)</option><option>저녁 (18–21시, 화·목)</option></select></div>
+        <label class="agree"><input type="checkbox" id="agree1"><span><b>[필수] 개인정보 수집·이용 동의</b><br>받는 정보: 이름, 연락처 · 쓰는 곳: 상담 전화와 예약 · 보관: 상담 후 3개월 뒤 지움<br>동의하지 않으면 온라인 상담은 신청할 수 없고, 전화 상담은 됩니다. <a href="privacy.html">처리방침 전문</a></span></label>
+        <label class="agree" id="agree2Wrap" hidden><input type="checkbox" id="agree2"><span><b>[필수] 피부 고민 정보 처리 동의</b><br>피부 고민은 건강에 관한 정보(민감정보)라서 따로 동의를 받습니다. 상담 준비에만 쓰고 상담 후 3개월 뒤 지웁니다.</span></label>
+        <div class="send"><button class="btn" type="submit">상담 신청하기</button><p class="msg" id="cmsg" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="visit" aria-labelledby="visitTitle">
+    <div class="wrap">
+      <div class="sh"><h2 id="visitTitle">진료시간과 오시는 길</h2><p>점심시간과 일요일·공휴일에는 진료하지 않습니다.</p></div>
+      <div class="visit">
+        <div>
+          <table class="hours" id="hoursTable"><caption class="sr">요일별 진료시간</caption><tbody></tbody></table>
+        </div>
+        <div>
+          <dl class="addr">
+            <dt>주소</dt><dd>서울 송파구 (예시 주소) 4층</dd>
+            <dt>지하철</dt><dd>역 2번 출구에서 걸어서 3분 (예시)</dd>
+            <dt>주차</dt><dd>건물 지하 주차장 1시간 무료</dd>
+            <dt>전화</dt><dd class="price-num">02-000-0000</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><b>고요피부과의원</b><span>GOYO</span></a>
+    <p>포트폴리오용 가상 병원입니다. 의료진 이름, 주소, 가격, 사업자 정보는 모두 예시이고 실제 진료와 상담은 되지 않습니다.</p>
+    <div class="links"><a href="privacy.html"><b>개인정보처리방침</b></a><a href="#price">비급여 진료비용</a></div>
+    <p class="law">고요피부과의원 · 대표원장 한소윤 · 사업자등록번호 000-00-00000 (예시) · 서울 송파구 (예시 주소)<br>의료법에 따라 치료 후기와 시술 전후 사진을 싣지 않습니다. 사진: Unsplash 무료 사진 (작가 목록은 사진-출처.md)</p>
+  </div>
+</footer>
+
+<nav class="quick" aria-label="바로가기">
+  <a class="q1" href="#consult">빠른 상담</a>
+  <a href="#">카카오톡 (샘플)</a>
+  <a href="#price">비급여 가격</a>
+  <a href="#visit">오시는 길</a>
+  <a href="#top">맨 위로</a>
+</nav>
+
+<nav class="mbar" aria-label="빠른 연락">
+  <a href="tel:020000000">전화</a><a href="#">카카오톡</a><a class="go" href="#consult">빠른 상담</a>
+</nav>
+
+<div class="dim" id="dim" hidden></div>
+<div class="event" id="event" role="dialog" aria-modal="true" aria-labelledby="eventTitle" hidden>
+  <div class="in">
+    <span class="tag">12월 야간진료 안내</span>
+    <h2 id="eventTitle">처음 오시는 분, 레이저 토닝 첫 1회</h2>
+    <p class="was price-num">50,000원</p>
+    <p class="now price-num">35,000원<small>부가세 포함</small></p>
+    <dl>
+      <dt>기간</dt><dd>2026년 12월 1일 – 12월 31일</dd>
+      <dt>대상</dt><dd>고요피부과에 처음 오시는 분, 1인 1회</dd>
+      <dt>시간</dt><dd>화·목 18:00–21:00 야간진료 때만</dd>
+    </dl>
+    <p class="side">원장 진료 후 시술 여부를 정합니다. 흔한 부작용은 일시적 붉어짐이고, 드물게 색이 옅어지거나 짙어질 수 있습니다. 개인마다 결과가 다를 수 있습니다.</p>
+    <a class="btn" href="#consult" id="eventGo">상담 신청하기</a>
+  </div>
+  <div class="row"><button type="button" id="eventToday">오늘 하루 보지 않기</button><button type="button" id="eventClose">닫기</button></div>
+</div>
+
+<script>
+// 요일 순서는 Date.getDay()와 같게 일요일부터.
+const HOURS = [
+  { d: '일', t: null },
+  { d: '월', t: '10:00–19:00', lunch: true },
+  { d: '화', t: '10:00–21:00', lunch: true, night: true },
+  { d: '수', t: '10:00–19:00', lunch: true },
+  { d: '목', t: '10:00–21:00', lunch: true, night: true },
+  { d: '금', t: '10:00–19:00', lunch: true },
+  { d: '토', t: '10:00–15:00', lunch: false },
+];
+const now = new Date();
+const today = HOURS[now.getDay()];
+const bar = document.getElementById('todayHours');
+bar.innerHTML = today.t
+  ? `오늘(${today.d}) <b>${today.t}</b>${today.night ? ' <span class="night">야간진료</span>' : ''}${today.lunch ? ' · 점심 13:00–14:00' : ''}`
+  : `오늘(${today.d})은 휴진입니다. 내일 <b>${HOURS[(now.getDay() + 1) % 7].t}</b>`;
+// 표는 월요일부터 보여 주는 게 익숙해서 일요일을 맨 뒤로 보낸다.
+document.querySelector('#hoursTable tbody').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => {
+  const h = HOURS[i];
+  return `<tr${i === now.getDay() ? ' class="today"' : ''}><th scope="row">${h.d}요일${i === now.getDay() ? ' (오늘)' : ''}</th><td>${h.t ? h.t + (h.night ? '<span class="night">야간</span>' : '') + (h.lunch ? '<br><small>점심 13:00–14:00</small>' : '') : '휴진 (공휴일도 휴진)'}</td></tr>`;
+}).join('');
+
+const PRICES = [
+  ['레이저 토닝', '기미·잡티, 얼굴 전체', 50000],
+  ['색소 레이저', '잡티, 얼굴 전체', 150000],
+  ['프락셀 레이저', '여드름 흉터, 얼굴 전체', 220000],
+  ['화학 필링', '붉은 여드름 자국, 얼굴 전체', 60000],
+  ['레이저 제모', '겨드랑이', 30000],
+  ['레이저 제모', '인중', 20000],
+  ['점 제거', '지름 3mm 미만, 1개', 10000],
+  ['보습·진정 관리', '시술 뒤 진정, 얼굴 전체', 40000],
+];
+document.getElementById('priceBody').innerHTML = PRICES.map(([n, d, w]) =>
+  `<tr><th scope="row">${n}</th><td class="note">${d}</td><td class="won price-num">${w.toLocaleString('ko-KR')}원</td></tr>`).join('');
+
+const menuBtn = document.getElementById('menuBtn'), gnb = document.getElementById('gnb');
+menuBtn.addEventListener('click', () => { const o = gnb.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+gnb.addEventListener('click', e => { if (e.target.tagName === 'A') { gnb.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function selectTab(t) {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]); });
+});
+
+// 고민을 고른 사람에게만 민감정보 동의를 받는다. 고르지 않았는데 동의를 요구하면 필요 없는 동의를 받는 셈이다.
+const concern = document.getElementById('concern'), agree2Wrap = document.getElementById('agree2Wrap');
+concern.addEventListener('change', () => { agree2Wrap.hidden = !concern.value; });
+document.getElementById('cform').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById('cmsg');
+  if (!f.elements.cname.value.trim()) { msg.textContent = '이름을 적어 주세요.'; f.elements.cname.focus(); return; }
+  if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(f.elements.ctel.value.trim())) { msg.textContent = '연락처를 010-0000-0000 모양으로 적어 주세요.'; f.elements.ctel.focus(); return; }
+  if (!document.getElementById('agree1').checked) { msg.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
+  if (concern.value && !document.getElementById('agree2').checked) { msg.textContent = '피부 고민 정보 처리에 동의하거나, 고민을 "고르지 않음"으로 바꿔 주세요.'; return; }
+  msg.textContent = '샘플 사이트라 실제로 접수되지는 않습니다. 실제 사이트라면 여기서 접수됩니다.';
+});
+
+const ev = document.getElementById('event'), dim = document.getElementById('dim');
+// toISOString은 세계 표준시라 한국 아침 9시 전에는 날짜가 하루 밀린다. 내 기기 날짜로 만든다.
+const dayKey = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
+const EVENT_END = new Date('2027-01-01T00:00:00+09:00');
+let lastFocus = null;
+function openEvent() { lastFocus = document.activeElement; ev.hidden = false; dim.hidden = false; document.getElementById('eventClose').focus(); }
+function closeEvent() { ev.hidden = true; dim.hidden = true; if (lastFocus) lastFocus.focus(); }
+if (now < EVENT_END && localStorage.getItem('goyo-event') !== dayKey) setTimeout(openEvent, 900);
+document.getElementById('eventClose').addEventListener('click', closeEvent);
+document.getElementById('eventToday').addEventListener('click', () => { localStorage.setItem('goyo-event', dayKey); closeEvent(); });
+document.getElementById('eventGo').addEventListener('click', closeEvent);
+dim.addEventListener('click', closeEvent);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ev.hidden) closeEvent(); });
+</script>
+</body>
+</html>

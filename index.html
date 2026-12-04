@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작은 가게 홈페이지 — 업종별 샘플 5개</title>
+<meta name="description" content="피부과, 화장품 쇼핑몰, 빵집, 필라테스, 인테리어. 업종마다 손님이 할 일에 맞춰 틀, 색, 글꼴을 다르게 만든 홈페이지 샘플 5개.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 각 샘플이 실제로 쓰는 글꼴을 그 글꼴로 보여 주려고 함께 불러온다. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Cormorant+Garamond:wght@600&family=Gowun+Batang:wght@700&family=IBM+Plex+Mono:wght@500&family=Jost:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#FFFFFF; --paper-alt:#F4F4F2; --ink:#111111; --muted:#5E5E5E; --line:#E3E3E0;
+  --sans:"Wanted Sans Variable", "Wanted Sans", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px; --s7:168px;
+  --pad:48px; --max:1280px;
+}
+@media (max-width:760px){ :root{ --pad:20px; } }
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;letter-spacing:-.005em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{scroll-margin-top:72px}
+
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:var(--s3)}
+header .me{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header nav{display:flex;gap:var(--s3);font-size:15px}
+header nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted);transition:color .15s}
+header nav a:hover{color:var(--ink)}
+header nav a[hidden]{display:none}
+@media (max-width:560px){ header nav{gap:var(--s2);font-size:14px} }
+
+.intro{padding:var(--s6) 0 var(--s5)}
+.intro h1{font-size:clamp(32px,4.6vw,60px);font-weight:700;line-height:1.25;letter-spacing:-.035em;max-width:16em;text-wrap:balance}
+.intro p{font-size:19px;color:var(--muted);max-width:40em;margin-top:var(--s3)}
+.why{display:grid;grid-template-columns:repeat(5,1fr);margin-top:var(--s5);border-top:1px solid var(--ink)}
+.why div{padding:var(--s2) var(--s2) 0 0}
+.why dt{font-size:14px;color:var(--muted)}
+.why dd{font-weight:700;margin-top:2px}
+@media (max-width:900px){ .why{grid-template-columns:1fr 1fr} .why div{padding-bottom:var(--s2);border-bottom:1px solid var(--line)} }
+@media (max-width:560px){ .intro{padding:var(--s5) 0 var(--s4)} .intro p{font-size:17px} }
+
+/* 작업 하나 = 그 샘플의 바탕색 위에 PC와 폰 화면. 허브 자체는 흑백으로 두고, 색은 각 샘플이 가져오게 한다. */
+.work{padding:var(--s5) 0;border-top:1px solid var(--line)}
+.work .wrap{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5);align-items:start}
+.shots{display:grid;grid-template-columns:1fr 26%;gap:var(--s2);align-items:end;padding:var(--s4);border-radius:4px}
+.shots img{border:1px solid rgba(0,0,0,.08);background:#fff}
+.shots .pc{border-radius:6px}
+.shots .phone{border-radius:14px}
+.info .kind{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border:1px solid currentColor;border-radius:999px}
+.info h2{font-size:34px;font-weight:700;letter-spacing:-.03em;margin-top:var(--s2);line-height:1.3}
+.info .task{margin-top:var(--s1);color:var(--muted)}
+.info .task b{color:var(--ink)}
+.info h3{font-size:14px;color:var(--muted);font-weight:600;margin-top:var(--s4)}
+.info ul{list-style:none;margin-top:var(--s1);border-top:1px solid var(--line)}
+.info li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.swatches{display:flex;gap:var(--s1);margin-top:var(--s1);flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.sw i{display:block;width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.fonts{display:flex;flex-wrap:wrap;gap:6px var(--s3);margin-top:var(--s1)}
+.fonts span{font-size:22px;line-height:1.3}
+.fonts small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.links{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s4)}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s3);border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:background-color .15s,color .15s}
+.links a:first-child{background:var(--ink);color:var(--paper)}
+.links a:hover{background:var(--paper-alt);color:var(--ink)}
+@media (max-width:980px){ .work .wrap{grid-template-columns:1fr;gap:var(--s4)} }
+@media (max-width:560px){ .shots{padding:var(--s2);gap:var(--s1)} .info h2{font-size:28px} }
+
+.band{padding:var(--s6) 0;border-top:1px solid var(--line)}
+.band h2{font-size:32px;font-weight:700;letter-spacing:-.03em}
+.band .sub{color:var(--muted);margin-top:var(--s1);max-width:40em}
+.common{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4) var(--s5);margin-top:var(--s5)}
+.common h3{font-size:18px;font-weight:700}
+.common p{color:var(--muted);font-size:16px;margin-top:6px}
+@media (max-width:900px){ .common{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .common{grid-template-columns:1fr} .band h2{font-size:26px} }
+.steps{list-style:none;margin-top:var(--s5);counter-reset:s;border-top:1px solid var(--ink)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 220px 1fr;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps li::before{content:counter(s);font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.steps b{font-size:18px}
+.steps span{color:var(--muted)}
+@media (max-width:760px){ .steps li{grid-template-columns:40px 1fr;gap:4px var(--s2)} .steps span{grid-column:2} }
+
+.contact{padding:var(--s6) 0;background:var(--ink);color:var(--paper)}
+.contact h2{font-size:clamp(28px,3.6vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.contact p{color:#BDBDBD;margin-top:var(--s2);max-width:36em}
+.contact .ways{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s4)}
+.contact .ways a{display:inline-flex;align-items:center;min-height:52px;padding:0 var(--s3);border:1px solid var(--paper);border-radius:999px;text-decoration:none;font-weight:600}
+.contact .ways a:first-child{background:var(--paper);color:var(--ink)}
+.contact[hidden]{display:none}
+footer{padding:var(--s4) 0 var(--s5);font-size:14px;color:var(--muted)}
+footer p+p{margin-top:4px}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="me" href="#">작은 가게 홈페이지</a>
+    <nav aria-label="페이지 안 메뉴"><a href="#works">샘플</a><a href="#how">일하는 순서</a><a href="#contact" id="navContact">문의</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <h1 id="introTitle">업종마다 손님이 마지막에 할 일이 다릅니다. 홈페이지 틀은 거기서 정합니다.</h1>
+      <p>병원은 상담 예약, 쇼핑몰은 구매, 빵집은 언제 갈지 정하는 것. 아래 다섯 개는 그 차이를 보여 주려고 만든 연습용 샘플입니다. 가게와 브랜드는 모두 가상이고, 실제 의뢰 작업이 아닙니다.</p>
+      <dl class="why">
+        <div><dt>피부과</dt><dd>상담 예약</dd></div>
+        <div><dt>화장품 쇼핑몰</dt><dd>장바구니에 담기</dd></div>
+        <div><dt>빵집</dt><dd>굽는 시간 확인, 예약</dd></div>
+        <div><dt>필라테스</dt><dd>첫 체험 신청</dd></div>
+        <div><dt>인테리어</dt><dd>상담 신청</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div id="works"></div>
+
+  <section class="band" id="common" aria-labelledby="commonTitle">
+    <div class="wrap">
+      <h2 id="commonTitle">다섯 개 모두에 들어간 것</h2>
+      <p class="sub">눈에 잘 안 띄지만, 실제로 가게를 열면 꼭 필요한 것들입니다.</p>
+      <div class="common">
+        <div><h3>폰과 PC 화면</h3><p>폰 390px, PC 1440px에서 가로로 밀리는 곳이 없는지 확인했습니다. 폰에서는 표가 세로 목록으로 바뀝니다.</p></div>
+        <div><h3>누르기 쉬운 크기</h3><p>손가락으로 누르는 버튼과 링크는 44px 이상, 폰 입력칸 글자는 16px입니다. 16px보다 작으면 아이폰이 화면을 확대합니다.</p></div>
+        <div><h3>읽히는 글자색</h3><p>글자와 바탕의 대비를 4.5:1 이상으로 맞췄습니다. 웹 접근성 기준(WCAG AA)입니다.</p></div>
+        <div><h3>개인정보 처리방침</h3><p>폼이 있는 사이트마다 업종에 맞는 처리방침과 동의 문구를 붙였습니다. 병원은 진료기록 보존 기간까지 적었습니다.</p></div>
+        <div><h3>사진 출처</h3><p>사진은 모두 Unsplash 무료 사진이고, 사이트마다 작가와 원본 주소를 적어 두었습니다.</p></div>
+        <div><h3>디자인 규칙 문서</h3><p>색, 글꼴, 간격, 하지 말 것을 DESIGN.md 한 장에 적었습니다. 나중에 페이지를 늘려도 같은 모습을 유지할 수 있습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <h2 id="howTitle">일하는 순서</h2>
+      <ol class="steps">
+        <li><b>같은 업종 사이트 보기</b><span>잘 운영되는 가게 사이트 3곳 이상을 열어 메뉴, 고정 버튼, 팝업, 글꼴을 적습니다.</span></li>
+        <li><b>손님이 할 일 정하기</b><span>예약인지, 구매인지, 방문인지 하나를 정하고 화면 순서를 거기에 맞춥니다.</span></li>
+        <li><b>색과 글꼴 정하기</b><span>사장님 가게 분위기에 맞춰 색 3–4개, 글꼴 2개를 고르고 DESIGN.md에 적습니다.</span></li>
+        <li><b>만들기</b><span>폰 화면을 먼저 맞추고, 그다음 PC 화면을 맞춥니다.</span></li>
+        <li><b>검사</b><span>버튼 크기, 글자 대비, 가로 넘침, 과장 광고 문구를 확인하고 결과를 함께 드립니다.</span></li>
+        <li><b>배포와 인수인계</b><span>주소를 연결하고, 가격이나 시간표 같은 자주 바뀌는 부분을 직접 고치는 방법을 알려 드립니다.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contactTitle" hidden>
+    <div class="wrap">
+      <h2 id="contactTitle">가게 홈페이지가 필요하시면 연락 주세요.</h2>
+      <p>상담과 결제는 크몽에서 진행합니다. 업종과 지금 쓰고 있는 채널(네이버 플레이스, 인스타그램 등)을 크몽 메시지로 알려 주시면 어떤 틀이 맞을지 먼저 말씀드립니다.</p>
+      <div class="ways" id="ways"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>샘플 속 가게, 사람 이름, 주소, 가격은 모두 가상입니다. 사진은 Unsplash 무료 사진입니다.</p>
+    <p>참고한 규칙: <a href="https://github.com/mocasus/unprompted">unprompted</a> (MIT) · 처리방침 틀: <a href="https://github.com/kimlawtech/korean-privacy-terms">korean-privacy-terms</a> (Apache-2.0)</p>
+  </div>
+</footer>
+
+<script>
+// 크몽 서비스 주소를 넣으면 맨 아래 "문의" 구역이 나타난다. 비워 두면 구역과 메뉴가 숨는다.
+// 이메일·카카오톡 칸은 일부러 없다: 크몽은 거래 전에 외부 연락처를 주고받는 것을 금지한다 (크몽 운영정책, 2026-12-04 확인).
+const CONTACT = {
+  kmong: '',      // 예: 'https://kmong.com/gig/서비스번호'
+};
+
+const S = '_화면/v2/';
+const WORKS = [
+  {
+    dir: 'derm', kind: '병원', name: '고요피부과의원', task: '상담 예약',
+    shots: ['5-고요피부과-PC-첫화면.jpg', '5-고요피부과-폰-첫화면.jpg'], tint: '#F6F2F3',
+    did: ['오늘 요일에 맞춰 바뀌는 진료시간 띠', 'PC 오른쪽 세로 바로가기, 폰 아래 연락 띠', '기간·정가·부가세·부작용을 적은 이벤트 팝업', '의료법 제45조 비급여 가격표, 시술별 회복 기간과 부작용'],
+    colors: [['#FFFFFF', '바탕'], ['#4B2A3A', '자두색'], ['#A33A4C', '이벤트']],
+    fonts: [['SUIT', '"SUIT Variable"', '한글'], ['GOYO 35,000', '"Cormorant Garamond"', '로고·가격']],
+    accent: '#4B2A3A',
+  },
+  {
+    dir: 'cosme', kind: '화장품 쇼핑몰', name: '물결', task: '장바구니에 담기',
+    shots: ['1-물결-PC-첫화면.jpg', '1-물결-폰-첫화면.jpg'], tint: '#E9E8E2',
+    did: ['맨 위 혜택 띠, 가운데 로고와 오른쪽 장바구니', '정가와 리필가를 바꿔 보는 상품 목록', '실제로 담기고 빠지는 장바구니 서랍', '이용약관과 처리방침, 통신판매업 바닥글'],
+    colors: [['#F4F3EF', '안개 회백'], ['#1E4634', '해조류 초록'], ['#17201B', '글자']],
+    fonts: [['MULGYEOL', 'Jost', '영문'], ['프리텐다드', '"Pretendard Variable"', '한글']],
+    accent: '#1E4634',
+  },
+  {
+    dir: 'bakery', kind: '빵집', name: '오후제빵소', task: '굽는 시간 확인, 시즌 빵 예약',
+    shots: ['2-오후제빵소-PC-첫화면.jpg', '2-오후제빵소-폰-첫화면.jpg'], tint: '#EEF0F4',
+    did: ['지금 시각에 따라 바뀌는 "다음 빵" 알림 띠', '크게 쓴 11:00 / 15:00 굽는 시간표', '점선으로 이은 메뉴판', '슈톨렌 예약 창과 받는 날 고르는 예약 폼'],
+    colors: [['#FBF8F2', '밀가루 흰색'], ['#1F3354', '남색'], ['#F0C24B', '버터 노랑']],
+    fonts: [['오후제빵소', '"Gowun Batang"', '제목'], ['프리텐다드', '"Pretendard Variable"', '본문']],
+    accent: '#1F3354',
+  },
+  {
+    dir: 'pilates', kind: '필라테스', name: '결 스튜디오', task: '첫 체험 신청',
+    shots: ['3-결스튜디오-PC-첫화면.jpg', '3-결스튜디오-폰-첫화면.jpg'], tint: '#ECECE8',
+    did: ['첫 화면 바로 아래 "처음 오시나요" 구역', '남은 자리가 보이는 시간표, 폰에서는 요일 탭', '1회당 가격까지 계산한 회원권 표', '폰 아래 고정 띠: 카톡 · 전화 · 체험 예약'],
+    colors: [['#F7F7F5', '바탕'], ['#121212', '검정'], ['#1F5BFF', '신호 파랑']],
+    fonts: [['FOUR PEOPLE', '"Barlow Condensed"', '영문 제목'], ['프리텐다드', '"Pretendard Variable"', '한글']],
+    accent: '#1F5BFF',
+  },
+  {
+    dir: 'interior', kind: '인테리어', name: '선과면', task: '상담 신청',
+    shots: ['4-선과면-PC-첫화면.jpg', '4-선과면-폰-첫화면.jpg'], tint: '#E6E6E2',
+    did: ['평당 가격 기준과 포함하지 않는 것', '동네와 평수로 적은 작업 목록, 줄에 올리면 사진', '견적·기간·A/S를 답한 자주 묻는 질문', '폼이 보이면 숨는 주황 상담 버튼'],
+    colors: [['#F2F2EF', '분필'], ['#111111', '먹'], ['#C2410C', '신호 주황']],
+    fonts: [['프리텐다드', '"Pretendard Variable"', '한글'], ['34PY 2026', '"IBM Plex Mono"', '숫자·데이터']],
+    accent: '#C2410C',
+  },
+];
+
+document.getElementById('works').innerHTML = WORKS.map((w, i) => `
+<section class="work" id="w-${w.dir}" aria-labelledby="w-${w.dir}-t">
+  <div class="wrap">
+    <div class="shots" style="background:${w.tint}">
+      <img class="pc" src="${S}${w.shots[0]}" alt="${w.name} PC 첫 화면" width="800" height="500" loading="${i ? 'lazy' : 'eager'}">
+      <img class="phone" src="${S}${w.shots[1]}" alt="${w.name} 폰 첫 화면" width="364" height="787" loading="${i ? 'lazy' : 'eager'}">
+    </div>
+    <div class="info">
+      <span class="kind" style="color:${w.accent}">${w.kind}</span>
+      <h2 id="w-${w.dir}-t">${w.name}</h2>
+      <p class="task">손님이 할 일: <b>${w.task}</b></p>
+      <h3>그래서 넣은 것</h3>
+      <ul>${w.did.map(d => `<li>${d}</li>`).join('')}</ul>
+      <h3>색</h3>
+      <div class="swatches">${w.colors.map(([c, n]) => `<span class="sw"><i style="background:${c}"></i>${n} ${c}</span>`).join('')}</div>
+      <h3>글꼴</h3>
+      <div class="fonts">${w.fonts.map(([t, f, n]) => `<span style="font-family:${f.replace(/"/g, '&quot;')}">${t}<small>${f.replace(/"/g, '')} · ${n}</small></span>`).join('')}</div>
+      <div class="links"><a href="${w.dir}/index.html">사이트 열기</a><a href="${w.dir}/DESIGN.md">디자인 규칙</a><a href="${w.dir}/privacy.html">처리방침</a></div>
+    </div>
+  </div>
+</section>`).join('');
+
+const ways = [
+  CONTACT.kmong && `<a href="${CONTACT.kmong}" rel="noopener">크몽에서 상담하기</a>`,
+].filter(Boolean);
+if (ways.length) { document.getElementById('ways').innerHTML = ways.join(''); document.getElementById('contact').hidden = false; }
+else document.getElementById('navContact').hidden = true;
+</script>
+</body>
+</html>
