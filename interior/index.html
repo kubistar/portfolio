@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: no-preference)").matches){d.classList.add("js-motion");setTimeout(function(){if(!window.__motionReady)d.classList.remove("js-motion")},2500)}})();</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -45,7 +48,7 @@ header{position:sticky;top:0;z-index:20;background:var(--chalk);border-bottom:va
   .logo{border-right:0}
   .bar .tel{display:flex;align-items:center;padding:0 var(--pad);border-left:var(--rule);font-size:14px}
 }
-@media (min-width:901px){ .bar .tel{display:none} }
+@media not all and (max-width:900px){ .bar .tel{display:none} }
 
 .hero{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:var(--rule)}
 .hero .t{grid-column:1/8;padding:var(--s5) var(--pad);border-right:var(--rule);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s5)}
@@ -108,7 +111,7 @@ section{scroll-margin-top:72px;border-bottom:var(--rule)}
 .wt th{font-weight:400;color:var(--muted);font-size:13px;text-align:left;padding:var(--s1) var(--s2);border-bottom:var(--rule)}
 .wt th:first-child,.wt td:first-child{padding-left:var(--pad)}
 .wt td{padding:var(--s2);border-bottom:1px solid #C9C9C4;vertical-align:middle}
-.wt tr[data-img]{cursor:default;transition:background-color .15s linear}
+.wt tr[data-img]{cursor:pointer;transition:background-color .15s linear}
 .wt tr[data-img]:hover,.wt tr[data-img]:focus-within,.wt tr.cur{background:var(--ink);color:var(--chalk)}
 .wt tr[data-img]:hover td,.wt tr.cur td{border-bottom-color:var(--ink)}
 .wt .nm{font-size:18px;font-weight:600;letter-spacing:-.02em}
@@ -193,6 +196,23 @@ footer .frame > :first-child{border-right:var(--rule);color:var(--ink);font-weig
 .float[hidden]{display:none}
 @media (max-width:760px){ .float{left:16px;right:16px;bottom:16px;justify-content:center} body{padding-bottom:84px} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+/* 스크롤 효과: 숨김 상태는 js-motion 클래스가 있을 때만 (GSAP 실패 시 클래스가 빠져 전부 보임) */
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:block}
+.hero figure{position:relative;overflow:hidden}
+.trace{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .js-motion .hero .ln>span,.js-motion .hero figure{visibility:hidden}
+  .js-motion .hero figure{clip-path:inset(0 0 100% 0)}
+  .js-motion .hero figure img{position:absolute;left:0;top:0;height:112%}
+  .js-motion .trace{display:block;position:absolute;left:0;right:0;top:var(--s3);height:1px;background:#C9C9C4;pointer-events:none}
+  .js-motion .trace i{position:absolute;inset:0;background:var(--ink)}
+  .js-motion .steps{position:relative}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:900px){
+  .js-motion .trace{left:calc(var(--pad) / 2);right:auto;top:0;bottom:0;width:1px;height:auto}
+}
+
 </style>
 </head>
 <body>
@@ -208,7 +228,7 @@ footer .frame > :first-child{border-right:var(--rule);color:var(--ink);font-weig
 <main id="top">
   <div class="frame hero">
     <div class="t">
-      <h1>설계한 사람이<br>현장에도 갑니다</h1>
+      <h1><span class="ln"><span>설계한 사람이</span></span><span class="ln"><span>현장에도 갑니다</span></span></h1>
       <div class="sub">
         <p>네 사람이 도면부터 마감까지 맡는 작은 스튜디오입니다. 한 번에 두 현장만 진행합니다.</p>
         <dl class="mono"><dt>지역</dt><dd>서울 · 경기 남부</dd><dt>규모</dt><dd>33–165㎡ (10–50평)</dd><dt>상담</dt><dd>평일 10:00–18:00</dd></dl>
@@ -219,7 +239,7 @@ footer .frame > :first-child{border-right:var(--rule);color:var(--ink);font-weig
 
   <section id="price">
     <div class="frame">
-      <div class="sh"><h2>가격 기준</h2><p>2026년 12월 기준, 부가세 별도. 같은 범위 안에서도 자재와 철거 상태에 따라 달라집니다. 정확한 금액은 현장 실측 뒤 항목별 견적서로 드립니다.</p></div>
+      <div class="sh"><h2><span class="ln"><span>가격 기준</span></span></h2><p>2026년 12월 기준, 부가세 별도. 같은 범위 안에서도 자재와 철거 상태에 따라 달라집니다. 정확한 금액은 현장 실측 뒤 항목별 견적서로 드립니다.</p></div>
       <table class="price">
         <thead><tr><th scope="col">공사 범위</th><th scope="col">가격 범위</th><th scope="col">기간</th><th scope="col">포함</th></tr></thead>
         <tbody>
@@ -234,7 +254,7 @@ footer .frame > :first-child{border-right:var(--rule);color:var(--ink);font-weig
 
   <section id="works">
     <div class="frame">
-      <div class="sh"><h2>작업</h2><p>동네 이름과 평수로 적었습니다. PC에서는 줄에 마우스를 올리면 오른쪽 사진이 바뀝니다.</p></div>
+      <div class="sh"><h2><span class="ln"><span>작업</span></span></h2><p>동네 이름과 평수로 적었습니다. PC에서는 줄에 마우스를 올리면 오른쪽 사진이 바뀝니다.</p></div>
       <div class="filter" role="group" aria-label="작업 종류 고르기">
         <button type="button" data-k="all" aria-pressed="true">전체</button>
         <button type="button" data-k="res" aria-pressed="false">주거</button>
@@ -252,8 +272,9 @@ footer .frame > :first-child{border-right:var(--rule);color:var(--ink);font-weig
 
   <section id="process">
     <div class="frame">
-      <div class="sh"><h2>진행 순서</h2><p>상담부터 입주까지 보통 3–4개월 걸립니다. 공사 중에는 매주 금요일에 사진과 진행 상황을 보내 드립니다.</p></div>
+      <div class="sh"><h2><span class="ln"><span>진행 순서</span></span></h2><p>상담부터 입주까지 보통 3–4개월 걸립니다. 공사 중에는 매주 금요일에 사진과 진행 상황을 보내 드립니다.</p></div>
       <div class="steps">
+        <span class="trace" aria-hidden="true"><i></i></span>
         <div class="step"><span class="w mono">1주</span><div><h3>상담 · 실측</h3><p>현장에 가서 치수를 재고 지금 상태를 사진으로 남깁니다. 실측비 없음.</p></div></div>
         <div class="step"><span class="w mono">2–4주</span><div><h3>설계 · 견적</h3><p>평면도와 자재 목록, 항목별 견적서를 드립니다. 설계 수정은 2번까지.</p></div></div>
         <div class="step"><span class="w mono">6–10주</span><div><h3>시공</h3><p>설계한 사람이 주 2회 이상 현장에 갑니다. 이웃 동의서는 저희가 받습니다.</p></div></div>
@@ -264,7 +285,7 @@ footer .frame > :first-child{border-right:var(--rule);color:var(--ink);font-weig
 
   <section id="faq">
     <div class="frame">
-      <div class="sh"><h2>자주 묻는 질문</h2><p>상담 전에 많이 묻는 다섯 가지입니다.</p></div>
+      <div class="sh"><h2><span class="ln"><span>자주 묻는 질문</span></span></h2><p>상담 전에 많이 묻는 다섯 가지입니다.</p></div>
       <div class="faq">
         <details><summary><span class="q">견적</span><b>견적은 어떻게 나오나요?</b></summary><p>실측한 면적에 공정별 단가를 곱해 항목별로 적습니다. "일식" 같은 묶음 표기 없이 철거, 목공, 타일처럼 나눠서 드립니다.</p></details>
         <details><summary><span class="q">기간</span><b>살면서 공사할 수 있나요?</b></summary><p>부분 공사는 가능합니다. 전체 리모델링은 소음과 먼지 때문에 비워 주셔야 합니다.</p></details>
@@ -321,21 +342,31 @@ wtb.innerHTML=works.map((w,i)=>`<tr data-k="${w.k}" data-img="${w.img}" data-i="
   <td><span class="nm"><a href="#works">${w.name}</a></span><span class="mono" style="display:block">${w.scope} · ${w.area} · ${w.term}</span></td>
   <td class="hide-m">${w.scope}</td><td class="hide-m mono">${w.area}</td><td class="hide-m mono">${w.term}</td><td class="mono">${w.y}</td></tr>`).join('');
 // 넓은 화면에서는 이름 아래 반복 정보가 겹치므로 숨긴다
-if(matchMedia('(min-width:901px)').matches) wtb.querySelectorAll('.nm + .mono').forEach(s=>s.style.display='none');
+if(matchMedia('not all and (max-width:900px)').matches) wtb.querySelectorAll('.nm + .mono').forEach(s=>s.style.display='none');
+// 검정 줄(.cur)은 누른 줄에만 붙인다. 마우스를 올린 줄은 CSS :hover로만 검정이 되고, 오른쪽 사진만 바뀐다.
+let picked=null;
 function preview(tr){
-  if(!matchMedia("(min-width:901px)").matches) return;
-  wtb.querySelectorAll('tr').forEach(r=>r.classList.toggle('cur',r===tr));
+  if(!matchMedia("not all and (max-width:900px)").matches) return;
   const w=works[tr.dataset.i];pvImg.src=w.img;pvCap.textContent=`${w.name} · ${w.area} · ${w.y}`;
 }
+function pick(tr){
+  picked=tr;
+  wtb.querySelectorAll('tr').forEach(r=>{r.classList.toggle('cur',r===tr);const a=r.querySelector('.nm a');if(r===tr)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  if(tr)preview(tr);
+}
+const firstShown=()=>wtb.querySelector('tr:not([hidden])');
 wtb.addEventListener('mouseover',e=>{const tr=e.target.closest('tr');if(tr)preview(tr);});
 wtb.addEventListener('focusin',e=>{const tr=e.target.closest('tr');if(tr)preview(tr);});
-wtb.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
+// 마우스가 표를 떠나면 오른쪽 사진을 누른 줄(없으면 첫 줄)로 되돌린다
+wtb.addEventListener('mouseleave',()=>{const tr=picked||firstShown();if(tr)preview(tr);});
+wtb.addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.closest('a'))e.preventDefault();pick(tr);});
 preview(wtb.querySelector('tr'));
 
 document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   wtb.querySelectorAll('tr').forEach(tr=>tr.hidden=!(b.dataset.k==='all'||tr.dataset.k===b.dataset.k));
-  const first=wtb.querySelector('tr:not([hidden])');if(first)preview(first);
+  if(picked&&picked.hidden)pick(null);
+  const tr=picked||firstShown();if(tr)preview(tr);
 }));
 
 // 상담 폼이 화면에 보이면 떠 있는 버튼이 폼을 가리므로 숨긴다
@@ -349,6 +380,67 @@ document.getElementById('cform').addEventListener('submit',e=>{
   if(tel.length<10){msg.textContent='연락처를 숫자 10–11자리로 적어 주세요.';f.elements['ctel'].focus();return;}
   if(!document.getElementById('cagree').checked){msg.textContent='개인정보 안내에 동의해 주세요.';return;}
   msg.textContent=`${name}님, 상담 신청을 받았습니다. 샘플 사이트라 실제로 전송되지는 않습니다.`;
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var root=document.documentElement,mm1,mm2;
+  function fail(){
+    root.classList.remove("js-motion");
+    try{ScrollTrigger.getAll().forEach(function(t){t.kill()})}catch(e){}
+    try{mm1&&mm1.revert();mm2&&mm2.revert()}catch(e){}
+    try{gsap.set(".ln>span,.hero figure,.hero figure img,.price tbody tr,#wtb tr,.faq details,.trace i",{clearProps:"all"})}catch(e){}
+  }
+  try{
+    if(!root.classList.contains("js-motion")||!window.gsap||!window.ScrollTrigger){root.classList.remove("js-motion");return;}
+    window.__motionReady=true;
+    gsap.registerPlugin(ScrollTrigger);
+    var q=function(s){return gsap.utils.toArray(s)};
+
+    mm1=gsap.matchMedia();
+    mm1.add("(prefers-reduced-motion: no-preference)",function(){
+      // F1 첫 화면: 제목 줄 올라옴 + 사진 위에서 아래로 열림
+      gsap.fromTo(".hero .ln>span",{yPercent:105,visibility:"visible"},{yPercent:0,duration:.9,ease:"power3.out",stagger:.12});
+      gsap.fromTo(".hero figure",{clipPath:"inset(0% 0% 100% 0%)",visibility:"visible"},{clipPath:"inset(0% 0% 0% 0%)",duration:.9,delay:.15,ease:"power2.out"});
+      // F2 사진 패럴랙스 (사진 높이 112% 안에서 최대 9%)
+      gsap.fromTo(".hero figure img",{yPercent:0},{yPercent:-9,ease:"none",
+        scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+      // F3 구역 제목
+      q(".sh h2 .ln>span").forEach(function(el){
+        gsap.fromTo(el,{yPercent:105},{yPercent:0,duration:.8,ease:"power3.out",
+          scrollTrigger:{trigger:el.closest(".sh"),start:"top 88%",once:true}});
+      });
+      // F4 줄 단위 차례로
+      function rows(sel,trig){
+        return gsap.fromTo(sel,{opacity:0,y:24},{opacity:1,y:0,duration:.7,ease:"power2.out",stagger:.12,clearProps:"opacity,transform",
+          scrollTrigger:{trigger:trig,start:"top 88%",once:true}});
+      }
+      rows(".price tbody tr",".price tbody");
+      var wt=rows("#wtb tr","#wtb");
+      rows(".faq details",".faq");
+      // 필터를 누르면 아직 숨은 줄이 없도록 바로 끝낸다
+      q(".filter button").forEach(function(b){b.addEventListener("click",function(){
+        if(wt.scrollTrigger)wt.scrollTrigger.kill();
+        wt.progress(1);
+      })});
+    });
+
+    // F5 진행 순서: 선이 채워짐. 올라갈 때 줄어들지 않고 가장 멀리 간 곳까지 유지
+    mm2=gsap.matchMedia();
+    mm2.add({wide:"not all and (max-width:900px)",narrow:"(max-width:900px)",ok:"(prefers-reduced-motion: no-preference)"},function(ctx){
+      if(!ctx.conditions.ok)return;
+      var wide=ctx.conditions.wide,fill=document.querySelector(".trace i"),max=0;
+      var prop=wide?"scaleX":"scaleY";
+      gsap.set(fill,wide?{scaleX:0,scaleY:1,transformOrigin:"0% 50%"}:{scaleY:0,scaleX:1,transformOrigin:"50% 0%"});
+      ScrollTrigger.create({trigger:".steps",start:wide?"top 75%":"top 70%",end:wide?"bottom 55%":"bottom 60%",scrub:true,
+        onUpdate:function(self){
+          if(self.progress>max){max=self.progress;var v={};v[prop]=max;gsap.set(fill,v);}
+        }});
+    });
+
+    window.addEventListener("load",function(){ScrollTrigger.refresh()});
+  }catch(e){fail()}
 });
 </script>
 </body>

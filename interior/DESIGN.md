@@ -43,6 +43,22 @@ motion:
   hover:
     duration: 150ms
     timingFunction: linear
+  library: "GSAP 3.15.1 + ScrollTrigger 3.15.1 (jsDelivr, 버전 고정)"
+  enter:
+    duration: 700ms-900ms
+    timingFunction: power2.out / power3.out
+    stagger: 120ms
+    playOnce: true
+  parallax:
+    maxShift: 9%
+    timingFunction: none
+    scrub: true
+  line-draw:
+    timingFunction: none
+    scrub: true
+    holdAfterFill: true
+  reducedMotion: all-off
+  excluded: [form, button-primary, button-floating]
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
@@ -79,7 +95,7 @@ components:
 ## Layout
 
 - 최대 폭 1440px, 12칸 격자를 1px 선으로 보이게.
-- 프로젝트는 표(번호·이름·위치·면적·기간·연도). 마우스를 올리면 사진 미리보기. 휴대폰에서는 줄마다 작은 사진.
+- 프로젝트는 표(번호·이름·위치·면적·기간·연도). 마우스를 올리면 사진 미리보기. 검정 줄은 누른 줄에만 남고, 처음 열 때는 아무 줄도 검정이 아니다. 휴대폰에서는 줄마다 작은 사진.
 
 ## Elevation & Depth
 
@@ -91,7 +107,20 @@ components:
 
 ## Motion & Micro-interaction
 
-색 바뀜 150ms만. 사진은 흑백에서 마우스를 올리면 컬러.
+기본: 색 바뀜 150ms linear. 사진은 흑백에서 마우스를 올리면 컬러. 이 둘은 그대로 둔다.
+
+스크롤 효과: GSAP 3.15.1 + ScrollTrigger 3.15.1 (jsDelivr, 버전 고정). 바운스·탄성 easing, 새 색, 그림자는 쓰지 않는다. 이동은 세로뿐이고, 올라오는 글자와 사진 열림은 overflow:hidden 래퍼나 clip-path 안에서만 움직여 가로 스크롤이 생기지 않는다.
+
+- 첫 화면 제목: 줄마다 래퍼 안에서 아래에서 올라옴. 0.9s, power3.out, 줄 사이 0.12s.
+- 첫 화면 사진: clip-path가 위에서 아래로 열림. 0.9s, power2.out, 제목보다 0.15s 늦게 시작.
+- 첫 화면 사진 패럴랙스: 스크롤에 연동(scrub), easing 없음(none). 사진 래퍼 안에서 이미지만 이미지 높이의 9%(사진 틀 기준 약 10%)까지 움직이고, 이미지를 112% 높이로 두어 빈틈이 없다.
+- 구역 제목(가격 기준, 작업, 진행 순서, 자주 묻는 질문): 화면에 들어올 때 한 번, 래퍼 안에서 아래에서 올라옴. 0.8s, power3.out.
+- 가격 표 줄, 작업 목록 줄, 질문 항목: 화면에 들어올 때 한 번, 투명도와 24px 위로 올라옴. 0.7s, power2.out, 줄 사이 0.12s.
+- 진행 순서 선: 도면의 치수선처럼 1px 검정 선이 스크롤에 맞춰 채워짐(scrub, easing 없음). 900px 초과(소수점 폭 포함, 900px 이하의 반대)는 가로(scaleX, 왼쪽 기준), 900px 이하는 세로(scaleY, 위 기준). 한 번 채워진 만큼은 위로 올려도 줄어들지 않고 유지한다. 단계 글자는 처음부터 숨기지 않는다. 주황은 쓰지 않는다.
+- 한 번 나타난 것은 다시 숨지 않는다(once). 스크롤에 연동되는 사진 패럴랙스만 위로 올리면 되돌아온다.
+- 상담 폼과 그 안의 모든 칸, 상담 버튼, 떠 있는 상담 버튼은 움직이지 않는다. 글자 크기와 색도 그대로.
+- 움직임 줄이기(prefers-reduced-motion: reduce) 설정이면 스크롤 효과를 등록하지 않고, CSS에도 숨김 상태가 생기지 않는다. 호버 색 바뀜도 끈다.
+- GSAP가 불러와지지 않거나 실행 중 오류가 나면: 숨김 상태는 html의 js-motion 클래스가 있을 때만 적용되므로 클래스를 빼면 모든 글과 사진이 그대로 보인다. 오류 때는 남은 인라인 값도 지운다.
 
 ## Voice & Content Strategy
 
